@@ -1,0 +1,10 @@
+.venv/
+.spyproject/
+.spyderproject/
+__pycache__/
+*.pyc
+config.json
+*.db
+*.sqlite
+*.sqlite3
+reports/*.csv
