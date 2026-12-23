@@ -3,6 +3,7 @@
 .spyderproject/
 __pycache__/
 *.pyc
+settings.py
 config.json
 *.db
 *.sqlite
