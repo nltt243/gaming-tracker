@@ -1,2 +1,107 @@
 # -*- coding: utf-8 -*-
 
+from data_layer.database import make_connection
+from domain.game import Game
+
+def add_game(game):
+    
+    connection = make_connection()
+    
+    try:
+        cursor = connection.cursor()
+        
+        query = """
+            INSERT INTO game (name, genre, platform,
+                              rating)
+            VALUES (?, ?, ?, ?)
+        """
+        
+        arguments = (
+            game.name,
+            game.genre,
+            game.platform,
+            game.rating)
+        
+        cursor.execute(query, arguments)
+        
+        connection.commit()
+        
+        game.game_id = cursor.lastrowid
+        
+        return game.game_id
+    
+    finally:
+        connection.close()
+    
+    
+def select_all_games():
+    
+    connection = make_connection()
+    
+    try:
+        cursor = connection.cursor()
+        
+        query = """
+            SELECT game_id, name, genre, platform, rating
+            FROM game
+            ORDER BY name
+        """
+        
+        cursor.execute(query)
+        
+        results = cursor.fetchall()
+        
+        games = []
+        
+        for result in results:
+           
+            game = Game(
+                result[0],
+                result[1],
+                result[2],
+                result[3],
+                result[4])
+            
+            games.append(game)
+            
+        return games
+    
+    finally:
+        connection.close()
+        
+
+def select_one_game(game_id):
+    
+    connection = make_connection()
+    
+    try:
+        cursor = connection.cursor()
+        
+        query = """
+            SELECT game_id, name, genre, platform, rating
+            FROM game
+            WHERE game_id = ?
+        """
+        
+        cursor.execute(query, (game_id,))
+
+        result = cursor.fetchone()
+
+        if result is not None:
+
+            return Game(
+                result[0],
+                result[1],
+                result[2],
+                result[3],
+                result[4]
+            )
+
+        return None
+
+    finally:
+        connection.close()
+        
+        
+    
+    
