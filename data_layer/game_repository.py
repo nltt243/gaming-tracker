@@ -49,6 +49,7 @@ def select_all_games():
         
         cursor.execute(query)
         
+        #fetchall() haalt alle resultaten op
         results = cursor.fetchall()
         
         games = []
@@ -85,6 +86,7 @@ def select_one_game(game_id):
         
         cursor.execute(query, (game_id,))
 
+        #fetchone() haalt max 1 rij op
         result = cursor.fetchone()
 
         if result is not None:
@@ -101,6 +103,65 @@ def select_one_game(game_id):
 
     finally:
         connection.close()
+        
+
+def update_game(game):
+    
+    connection = make_connection()
+    
+    try:
+        cursor = connection.cursor()
+        
+        query = """
+            UPDATE game
+            SET name = ?,
+                genre = ?,
+                platform = ?,
+                rating = ?
+            WHERE game_id = ?
+        """
+        
+        arguments = (
+            game.name,
+            game.genre,
+            game.platform,
+            game.rating,
+            game.game_id)
+        
+        cursor.execute(query, arguments)
+        
+        connection.commit()
+        
+        #True: game werd aangepast.
+        #False: geen game met dat ID gevonden
+        return cursor.rowcount > 0
+    
+    finally:
+        connection.close()
+        
+        
+#DELETE
+def delete_game(game_id):
+    
+    connection = make_connection()
+    
+    try:
+        cursor = connection.cursor()
+        
+        query = """
+            DELETE FROM game
+            WHERE game_id = ?
+        """
+        
+        cursor.execute(query, (game_id,))
+        
+        connection.commit()
+        
+        return cursor.rowcount > 0
+    
+    finally:
+        connection.close()
+    
         
         
     
