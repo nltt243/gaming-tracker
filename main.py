@@ -1,78 +1,65 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Wed Dec 23 14:41:02 2026
+print("bestand wordt uitgevoerd")
 
-@author: noahl
-"""
-"""
-import settings
+
+#import settings
 from domain.speelsessie import Speelsessie
-"""
+
 from data_layer.database import initialisate_database
 from domain.game import Game
 
+
 from data_layer.game_repository import (
     add_game,
-    select_all_games,
-    select_one_game,
-    update_game,
+    #select_all_games,
+   # select_one_game,
+   # update_game,
     delete_game)
 
+from data_layer.speelsessie_repository import (
+    add_session,
+    select_all_sessions,
+    select_sessions_of_one_game,
+    delete_gamesession)
+
+from datetime import date
+
 def main(): 
-    """
-    game = Game(1, "GTA VI", "Action", "PS5", 9)
+    print("Main wordt uitgevoerd")
     
-    session = Speelsessie(1, 1, "23-12-2026", 180)
-    
-    print(game)
-    print(session)
-    
-    print(f"Speeltijd: {session.bereken_uren():.2f} uur")
-    
-    print("Gaming Tracker")
-    print(settings.DATABASE_PATH)
-    print(settings.REPORTS_PATH)
-    """
-    
+
+
     initialisate_database()
-    
-    #add a game
+
     game = Game(None, "GTA VI", "Action", "PS5", 9)
-    
     game_id = add_game(game)
-    
-    print(f"Game toegevoegd met ID: {game_id}")
 
-    
-    #Alle games ophalen
-    print("\nAlle games:")
-    
-    for game in select_all_games():
-        print(game)
-        
-    
-    #1 game ophalen
-    founded_game = select_one_game(game_id)
-    
-    print("\nGevonden game:")
-    print(founded_game)
-    
-    
-    #Game aanpassen
-    founded_game.rating = 10
-    
-    update_game(founded_game)
-    
-    
-    # Game verwijderen
-    delete_game(game_id)
+    print(f"Game ID: {game_id}")
 
-    print("\nGame verwijderd!")
+    session = Speelsessie(
+        None,
+        game_id,
+        date.today().isoformat(),
+        180,
+        "played history mode"
+    )
 
-    
-    
-    
-    
+    session_id = add_session(session)
+
+    print(f"Session ID: {session_id}")
+
+    print("\nAlle speelsessies bekijken:")
+
+    for session in select_all_sessions():
+        print(session)
+
+    print("\nSpeelsessies van een bepaalde game:")
+
+    for session in select_sessions_of_one_game(game_id):
+        print(session)
+
+    # delete_gamesession(session_id)
+
+
 if __name__ == "__main__":
     main()
     

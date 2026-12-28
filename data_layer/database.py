@@ -36,6 +36,18 @@ def initialisate_database():
                               )
                        """)
                        
+        cursor.execute("""
+                      CREATE TABLE IF NOT EXISTS speelsessie (
+                          session_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                          game_id INTEGER NOT NULL,
+                          date TEXT NOT NULL,
+                          duration_minutes INTEGER NOT NULL,
+                          remark TEXT,
+                          FOREIGN KEY (game_id) REFERENCES Game(game_id) )
+                         """)
+                       
+                      
+                       
         connection.commit()
         
     finally: 
