@@ -1,63 +1,60 @@
 print("bestand wordt uitgevoerd")
 
 
-#import settings
-from domain.speelsessie import Speelsessie
-
-from data_layer.database import initialisate_database
-from domain.game import Game
-
-
-from data_layer.game_repository import (
-    add_game,
-    #select_all_games,
-   # select_one_game,
-   # update_game,
-    delete_game)
-
-from data_layer.speelsessie_repository import (
-    add_session,
-    select_all_sessions,
-    select_sessions_of_one_game,
-    delete_gamesession)
+from data_layer.database import initialize_database
 
 from datetime import date
+
+from service_layer.game_service import (
+    add_game_service_layer,
+    find_games,
+    delete_game_service_layer)
+
+
+from service_layer.speelsessie_service import (
+    add_session_service_layer,
+    get_sessions_by_game,
+    delete_session_service_layer)
+
 
 def main(): 
     print("Main wordt uitgevoerd")
     
 
 
-    initialisate_database()
+    initialize_database()
+    
+    
+    game_id = add_game_service_layer("GTA V", "Action", "PC", 9)
 
-    game = Game(None, "GTA VI", "Action", "PS5", 9)
-    game_id = add_game(game)
-
-    print(f"Game ID: {game_id}")
-
-    session = Speelsessie(
-        None,
+    session_id = add_session_service_layer(
         game_id,
         date.today().isoformat(),
-        180,
-        "played history mode"
+        120,
+        "Online gespeeld"
     )
 
-    session_id = add_session(session)
+    print("Zoekresultaten:")
 
-    print(f"Session ID: {session_id}")
+    for game in find_games("GTA"):
+        print(game)
 
-    print("\nAlle speelsessies bekijken:")
+    print("\nSpeelsessies:")
 
-    for session in select_all_sessions():
+    for session in get_sessions_by_game(game_id):
         print(session)
 
-    print("\nSpeelsessies van een bepaalde game:")
+    try:
+        add_game_service_layer("Minecraft", "Sandbox", "PC", 15)
 
-    for session in select_sessions_of_one_game(game_id):
-        print(session)
+    except ValueError as error:
+        print(f"\nFout: {error}")
 
-    # delete_gamesession(session_id)
+    delete_session_service_layer(session_id)
+    delete_game_service_layer(game_id)
+
+
+   
 
 
 if __name__ == "__main__":

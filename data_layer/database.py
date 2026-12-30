@@ -18,7 +18,7 @@ def make_connection():
     return connection
 
 #Tabellen aanmaken
-def initialisate_database():
+def initialize_database():
     connection = make_connection()
     
     try: 

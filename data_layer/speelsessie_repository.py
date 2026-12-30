@@ -4,7 +4,7 @@ from domain.speelsessie import Speelsessie
 
 
 #CREATE
-def add_session(session):
+def add_gamesession(session):
 
     connection = make_connection()
 
@@ -38,7 +38,7 @@ def add_session(session):
         
         
 #READ
-def select_all_sessions():
+def get_all_gamesessions():
 
     connection = make_connection()
 
@@ -76,7 +76,7 @@ def select_all_sessions():
         connection.close()
         
         
-def select_one_game(session_id):
+def get_one_gamesession(session_id):
 
     connection = make_connection()
 
@@ -110,7 +110,7 @@ def select_one_game(session_id):
         connection.close()
         
 
-def select_sessions_of_one_game(game_id):
+def get_sessions_of_one_game(game_id):
 
     connection = make_connection()
 

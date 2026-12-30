@@ -3,6 +3,7 @@
 from data_layer.database import make_connection
 from domain.game import Game
 
+#CREATE
 def add_game(game):
     
     connection = make_connection()
@@ -33,8 +34,10 @@ def add_game(game):
     finally:
         connection.close()
     
+
     
-def select_all_games():
+#READ
+def get_all_games():
     
     connection = make_connection()
     
@@ -71,7 +74,7 @@ def select_all_games():
         connection.close()
         
 
-def select_one_game(game_id):
+def get_one_game(game_id):
     
     connection = make_connection()
     
@@ -105,6 +108,7 @@ def select_one_game(game_id):
         connection.close()
         
 
+#UPDATE
 def update_game(game):
     
     connection = make_connection()
@@ -164,5 +168,49 @@ def delete_game(game_id):
     
         
         
-    
+def search_games(search_term):
+
+    connection = make_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        query = """
+            SELECT game_id, name, genre, platform, rating
+            FROM game
+            WHERE name LIKE ?
+                OR genre LIKE ?
+                OR platform LIKE ?
+            ORDER BY name
+        """
+
+        search_value = f"%{search_term}%"
+
+        arguments = (
+            search_value,
+            search_value,
+            search_value
+        )
+
+        cursor.execute(query, arguments)
+
+        results = cursor.fetchall()
+
+        games = []
+
+        for result in results:
+            game = Game(
+                result[0],
+                result[1],
+                result[2],
+                result[3],
+                result[4]
+            )
+
+            games.append(game)
+
+        return games
+
+    finally:
+        connection.close()
     
