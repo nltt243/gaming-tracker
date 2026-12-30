@@ -3,18 +3,18 @@ print("bestand wordt uitgevoerd")
 
 from data_layer.database import initialize_database
 
-from datetime import date
+from service_layer.statistieken import (
+    get_total_playtime,
+    get_total_hours,
+    get_game_count,
+    get_session_count,
+    get_average_session_duration,
+    get_most_played_game,
+    get_games_sorted_by_playtime
+)
 
-from service_layer.game_service import (
-    add_game_service_layer,
-    find_games,
-    delete_game_service_layer)
 
 
-from service_layer.speelsessie_service import (
-    add_session_service_layer,
-    get_sessions_by_game,
-    delete_session_service_layer)
 
 
 def main(): 
@@ -25,33 +25,35 @@ def main():
     initialize_database()
     
     
-    game_id = add_game_service_layer("GTA V", "Action", "PC", 9)
+    print("=== GAMING STATISTICS ===")
 
-    session_id = add_session_service_layer(
-        game_id,
-        date.today().isoformat(),
-        120,
-        "Online gespeeld"
+    print(f"Aantal games: {get_game_count()}")
+
+    print(f"Aantal sessies: {get_session_count()}")
+
+    print(f"Totale speeltijd: {get_total_playtime()} minuten")
+
+    print(f"Totale speeltijd: {get_total_hours():.2f} uur")
+
+    print(
+        f"Gemiddelde sessie: "
+        f"{get_average_session_duration():.2f} minuten"
     )
 
-    print("Zoekresultaten:")
+    most_played = get_most_played_game()
 
-    for game in find_games("GTA"):
-        print(game)
+    if most_played is not None:
+        print(f"Meest gespeelde game: {most_played['name']}")
+    else:
+        print("Nog geen games gespeeld.")
 
-    print("\nSpeelsessies:")
+    print("\nRanking:")
 
-    for session in get_sessions_by_game(game_id):
-        print(session)
+    for game in get_games_sorted_by_playtime():
 
-    try:
-        add_game_service_layer("Minecraft", "Sandbox", "PC", 15)
+        print(f"{game['name']}: {game['hours']} uur")
 
-    except ValueError as error:
-        print(f"\nFout: {error}")
 
-    delete_session_service_layer(session_id)
-    delete_game_service_layer(game_id)
 
 
    
