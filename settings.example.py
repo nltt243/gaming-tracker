@@ -1,9 +1,4 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Wed Dec 23 14:41:32 2026
 
-@author: noahl
-"""
 
 from pathlib import Path
 

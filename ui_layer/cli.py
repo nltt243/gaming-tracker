@@ -379,7 +379,7 @@ def show_statistics():
 
     print("\n--- Ranking ---")
 
-    for game in statistieken.get_ranked_games():
+    for game in statistieken.get_games_sorted_by_playtime():
 
         print(f"{game['name']}: {game['hours']:.2f} uur")
         
