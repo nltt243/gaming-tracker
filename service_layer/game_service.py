@@ -10,6 +10,12 @@ from data_layer.game_repository import (
     search_games
 )
 
+from domain.exceptions import GameHasSessionsError
+
+from data_layer.speelsessie_repository import (
+    get_sessions_of_one_game
+)
+
 
 def validate_game(game):
 
@@ -80,6 +86,14 @@ def update_game_service_layer(game_id, name, genre, platform, rating):
 def delete_game_service_layer(game_id):
 
     get_game_by_id(game_id)
+    
+    sessions = get_sessions_of_one_game(game_id)
+    
+    if sessions:
+        raise GameHasSessionsError(
+            "Deze game heeft gekoppelde speelsessies. "
+            "Verwijder eerst de speelsessies."
+        )
 
     return delete_game(game_id)
 
